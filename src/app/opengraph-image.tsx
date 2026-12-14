@@ -1,3 +1,4 @@
+
 import { ImageResponse } from "next/og";
 import { site } from "@/data/site";
 
@@ -10,23 +11,50 @@ export default function OpengraphImage() {
     (
       <div
         style={{
-          width: "100%",
-          height: "100%",
           display: "flex",
           flexDirection: "column",
+          width: "100%",
+          height: "100%",
           justifyContent: "center",
-          padding: 80,
-          background: "linear-gradient(135deg, #09090b 0%, #14142b 100%)",
+          padding: "80px",
+          background: "#09090b",
           color: "#fafafa",
         }}
       >
-        <div style={{ fontSize: 34, color: "#a78bfa", marginBottom: 24 }}>SS.</div>
-        <div style={{ fontSize: 84, fontWeight: 800, lineHeight: 1.05 }}>{site.name}</div>
-        <div style={{ fontSize: 40, color: "#a1a1aa", marginTop: 20 }}>
+        <div
+          style={{
+            display: "flex",
+            fontSize: 34,
+            color: "#a78bfa",
+            marginBottom: 24,
+          }}
+        >
+          SS.
+        </div>
+
+        <div
+          style={{
+            display: "flex",
+            fontSize: 84,
+            fontWeight: 800,
+            lineHeight: 1.05,
+          }}
+        >
+          {site.name}
+        </div>
+
+        <div
+          style={{
+            display: "flex",
+            fontSize: 40,
+            color: "#a1a1aa",
+            marginTop: 20,
+          }}
+        >
           {site.role} · React · Next.js · Node.js
         </div>
       </div>
     ),
-    size,
+    size
   );
 }
