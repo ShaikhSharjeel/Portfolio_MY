@@ -1,20 +1,14 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
-import { Caveat, Cormorant_Garamond } from "next/font/google";
+
 import { ArrowUpRight, Mail } from "lucide-react";
 import { site, socials } from "@/data/site";
 import { Reveal } from "./reveal";
 import { ContactForm } from "./contact-form";
 import { GitHubIcon, LinkedInIcon } from "./icons";
 
-const serif = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  style: ["normal", "italic"],
-  display: "swap",
-});
-const hand = Caveat({ subsets: ["latin"], weight: ["500"], display: "swap" });
+
 
 const INK = "#1E2B22";
 const TERRA = "#B8451F";
@@ -40,13 +34,13 @@ const links = [
   {
     label: "LinkedIn",
     href: socials.linkedin,
-    icon: <LinkedInIcon className="h-[18px] w-[18px]" />,
+    icon: <LinkedInIcon className="h-4.5 w-4.5" />,
     external: true,
   },
   {
     label: "GitHub",
     href: socials.github,
-    icon: <GitHubIcon className="h-[18px] w-[18px]" />,
+    icon: <GitHubIcon className="h-4.5 w-4.5" />,
     external: true,
   },
 ];
@@ -76,7 +70,7 @@ export function ContactSection() {
               initial="hidden"
               whileInView="show"
               viewport={{ once: true, margin: "-80px" }}
-              className={`${serif.className} mt-5 text-4xl font-medium leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl`}
+             className="mt-5 font-serif text-4xl font-medium leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl"
               style={{ color: INK }}
             >
               <Words text="Have a project or" />{" "}
@@ -96,8 +90,8 @@ export function ContactSection() {
                 meaningful digital products.
               </p>
               <p
-                className={`${hand.className} mt-4 -rotate-2 text-3xl`}
-                style={{ color: TERRA }}
+                className="mt-4 -rotate-2 text-3xl"
+                style={{ color: TERRA, fontFamily: "cursive" }}
               >
                 say hello →
               </p>
@@ -161,7 +155,7 @@ function Words({ text }: { text: string }) {
       {words.map((w, i) => (
         <span
           key={i}
-          className="-mx-[0.04em] -mb-[0.14em] inline-block overflow-hidden px-[0.04em] pb-[0.14em] align-bottom"
+          className="mx-[-0.04em] mb-[-0.14em] inline-block overflow-hidden px-[0.04em] pb-[0.14em] align-bottom"
         >
           <motion.span variants={v} className="inline-block">
             {w}
@@ -180,7 +174,7 @@ function BrushUnderline() {
   return (
     <span
       aria-hidden
-      className="pointer-events-none absolute inset-x-0 -bottom-[0.16em] block h-[0.3em]"
+      className="pointer-events-none absolute inset-x-0 bottom-[-0.16em] block h-[0.3em]"
     >
       <svg
         viewBox="0 0 200 20"

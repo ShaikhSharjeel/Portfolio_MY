@@ -461,7 +461,7 @@ export function Hero() {
   return (
     <section
       id="home"
-      className="relative isolate flex min-h-svh flex-col overflow-hidden md:h-svh md:min-h-[600px]"
+      className="relative isolate flex min-h-svh flex-col overflow-hidden md:h-svh md:min-h-150"
       style={{
         ...vars,
         background:
@@ -490,7 +490,7 @@ export function Hero() {
       {/* paper grain over sky + art (below the text) */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 z-[1] opacity-30 mix-blend-multiply"
+        className="pointer-events-none absolute inset-0 z-1 opacity-30 mix-blend-multiply"
         style={{ backgroundImage: GRAIN }}
       />
 
@@ -685,7 +685,7 @@ function Words({ text }: { text: string }) {
       {words.map((w, i) => (
         <span
           key={i}
-          className="-mx-[0.04em] -mb-[0.14em] inline-block overflow-hidden px-[0.04em] pb-[0.14em] align-bottom"
+          className="mx-[-0.04em] mb-[-0.14em] inline-block overflow-hidden px-[0.04em] pb-[0.14em] align-bottom"
         >
           <motion.span variants={v} className="inline-block">
             {w}
@@ -706,7 +706,7 @@ function BrushUnderline() {
   return (
     <span
       aria-hidden
-      className="pointer-events-none absolute inset-x-0 -bottom-[0.16em] block h-[0.3em]"
+      className="pointer-events-none absolute inset-x-0 bottom-[-0.16em] block h-[0.3em]"
     >
       <svg
         viewBox="0 0 200 20"

@@ -278,7 +278,7 @@ function Heatmap({ calendar }: { calendar: Record<string, number> }) {
       </p>
       <div className="overflow-x-auto pb-1">
         <div
-          className="grid w-max grid-flow-col grid-rows-7 gap-[3px]"
+          className="grid w-max grid-flow-col grid-rows-7 gap-0.75"
           role="img"
           aria-label="Submission activity for the last 26 weeks"
         >
@@ -373,7 +373,7 @@ function Words({ text }: { text: string }) {
       {words.map((w, i) => (
         <span
           key={i}
-          className="-mx-[0.04em] -mb-[0.14em] inline-block overflow-hidden px-[0.04em] pb-[0.14em] align-bottom"
+          className="mx-[-0.04em] mb-[-0.14em] inline-block overflow-hidden px-[0.04em] pb-[0.14em] align-bottom"
         >
           <motion.span variants={v} className="inline-block">
             {w}
@@ -392,7 +392,7 @@ function BrushUnderline() {
   return (
     <span
       aria-hidden
-      className="pointer-events-none absolute inset-x-0 -bottom-[0.16em] block h-[0.3em]"
+      className="pointer-events-none absolute inset-x-0 bottom-[-0.16em] block h-[0.3em]"
     >
       <svg
         viewBox="0 0 200 20"

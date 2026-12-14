@@ -114,7 +114,7 @@ export function ExperienceSection() {
                 {/* anchor square on the line */}
                 <span
                   aria-hidden
-                  className="absolute -left-[5px] top-3 h-2.5 w-2.5 border-2"
+                  className="absolute -left-1.25 top-3 h-2.5 w-2.5 border-2"
                   style={{
                     borderColor: TERRA,
                     background: isCurrent ? TERRA : SECTION,
@@ -154,7 +154,7 @@ export function ExperienceSection() {
                         <li key={h} className="flex gap-3">
                           <span
                             aria-hidden
-                            className="mt-[9px] h-1.5 w-1.5 shrink-0 border"
+                            className="mt-2.25 h-1.5 w-1.5 shrink-0 border"
                             style={{ borderColor: TERRA }}
                           />
                           {h}
@@ -229,7 +229,7 @@ function Words({ text }: { text: string }) {
       {words.map((w, i) => (
         <span
           key={i}
-          className="-mx-[0.04em] -mb-[0.14em] inline-block overflow-hidden px-[0.04em] pb-[0.14em] align-bottom"
+          className="mx-[-0.04em] mb-[-0.14em] inline-block overflow-hidden px-[0.04em] pb-[0.14em] align-bottom"
         >
           <motion.span variants={v} className="inline-block">
             {w}
@@ -249,7 +249,7 @@ function BrushUnderline() {
   return (
     <span
       aria-hidden
-      className="pointer-events-none absolute inset-x-0 -bottom-[0.16em] block h-[0.3em]"
+      className="pointer-events-none absolute inset-x-0 bottom-[-0.16em] block h-[0.3em]"
     >
       <svg
         viewBox="0 0 200 20"

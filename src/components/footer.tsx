@@ -1,17 +1,11 @@
 import Image from "next/image";
-import { Caveat, Cormorant_Garamond } from "next/font/google";
+
 import { ArrowUp } from "lucide-react";
 import { nav, site, socials } from "@/data/site";
 import { CurrentYear } from "./current-year";
 import { GitHubIcon, LinkedInIcon } from "./icons";
 
-const serif = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  style: ["normal", "italic"],
-  display: "swap",
-});
-const hand = Caveat({ subsets: ["latin"], weight: ["500"], display: "swap" });
+
 
 const INK = "#1E2B22";
 const TERRA_SOFT = "#FF6A45";
@@ -79,8 +73,8 @@ export function Footer() {
             React, Next.js and Node.js.
           </p>
           <p
-            className={`${hand.className} mt-4 -rotate-2 text-2xl`}
-            style={{ color: TERRA_SOFT }}
+            className="mt-4 -rotate-2 text-2xl"
+            style={{ color: TERRA_SOFT, fontFamily: "cursive" }}
           >
             thanks for stopping by
           </p>
@@ -132,17 +126,6 @@ export function Footer() {
           <p>
             © <CurrentYear fallback={2026} /> {site.name}. All rights reserved.
           </p>
-          {/* <a
-            href="#home"
-            className="group inline-flex min-h-10 items-center gap-1.5 rounded-full px-3 transition hover:text-[#F1EFE2]"
-          >
-            Back to top
-            <ArrowUp
-              size={14}
-              aria-hidden
-              className="transition-transform group-hover:-translate-y-0.5"
-            />
-          </a> */}
         </div>
       </div>
     </footer>

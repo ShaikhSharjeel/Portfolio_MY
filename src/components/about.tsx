@@ -186,7 +186,7 @@ function Words({ text }: { text: string }) {
       {words.map((w, i) => (
         <span
           key={i}
-          className="-mx-[0.04em] -mb-[0.14em] inline-block overflow-hidden px-[0.04em] pb-[0.14em] align-bottom"
+          className="mx-[-0.04em] mb-[-0.14em] inline-block overflow-hidden px-[0.04em] pb-[0.14em] align-bottom"
         >
           <motion.span variants={v} className="inline-block">
             {w}
@@ -206,7 +206,7 @@ function BrushUnderline() {
   return (
     <span
       aria-hidden
-      className="pointer-events-none absolute inset-x-0 -bottom-[0.16em] block h-[0.3em]"
+      className="pointer-events-none absolute inset-x-0 bottom-[-0.16em] block h-[0.3em]"
     >
       <svg
         viewBox="0 0 200 20"
@@ -286,7 +286,7 @@ function Shapes() {
       aria-hidden
       className="pointer-events-none absolute -right-10 top-6 -z-10 hidden lg:block"
     >
-      <svg viewBox="0 0 520 520" fill="none" className="h-[520px] w-[520px]">
+      <svg viewBox="0 0 520 520" fill="none" className="h-130 w-130">
         {/* dotted orbit */}
         <circle
           cx="380"

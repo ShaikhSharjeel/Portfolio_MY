@@ -223,7 +223,7 @@ export function Navbar() {
               <motion.div
                 key="scrim"
                 aria-hidden
-                className="pointer-events-auto fixed inset-0 z-[60] backdrop-blur-[2px] md:hidden"
+                className="pointer-events-auto fixed inset-0 z-60 backdrop-blur-[2px] md:hidden"
                 style={{ background: "rgba(30,43,34,0.45)" }}
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
@@ -236,7 +236,7 @@ export function Navbar() {
               <motion.div
                 key="ink"
                 aria-hidden
-                className="pointer-events-none fixed inset-y-0 right-0 z-[61] md:hidden"
+                className="pointer-events-none fixed inset-y-0 right-0 z-61 md:hidden"
                 style={{
                   width: "calc(min(86vw, 360px) + 18px)",
                   background: TERRA,
@@ -253,7 +253,7 @@ export function Navbar() {
                 role="dialog"
                 aria-modal="true"
                 aria-label="Menu"
-                className="pointer-events-auto fixed inset-y-0 right-0 z-[62] flex flex-col overflow-hidden md:hidden"
+                className="pointer-events-auto fixed inset-y-0 right-0 z-62 flex flex-col overflow-hidden md:hidden"
                 style={{ width: "min(86vw, 360px)", background: PAPER }}
                 {...layer(0.12, 0)}
               >
@@ -331,7 +331,7 @@ export function Navbar() {
                             {item.label}
                             <span
                               aria-hidden
-                              className="absolute -bottom-1 left-0 h-[3px] w-0 rounded-full transition-all duration-300 group-hover:w-full"
+                              className="absolute -bottom-1 left-0 h-0.75 w-0 rounded-full transition-all duration-300 group-hover:w-full"
                               style={{ background: TERRA }}
                             />
                           </span>
@@ -394,7 +394,7 @@ function Edge({ color }: { color: string }) {
       aria-hidden
       viewBox="0 0 20 400"
       preserveAspectRatio="none"
-      className="pointer-events-none absolute right-full top-0 h-full w-[18px]"
+      className="pointer-events-none absolute right-full top-0 h-full w-4.5"
     >
       <path
         d="M20 0 V400 H10 C2 370 18 340 8 310 C0 280 16 250 8 220 C0 190 16 160 8 130 C0 100 16 70 8 40 C4 20 10 10 10 0 Z"
