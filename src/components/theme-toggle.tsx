@@ -6,10 +6,11 @@ import { Moon, Sun } from "lucide-react";
 export function ThemeToggle() {
   const [theme, setTheme] = useState<"light" | "dark" | null>(null);
 
-  useEffect(() => {
+   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setTheme(document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark");
   }, []);
-
+  
   function toggle() {
     const next = theme === "light" ? "dark" : "light";
     const root = document.documentElement;

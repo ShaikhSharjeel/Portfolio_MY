@@ -1,10 +1,14 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 
-/** Renders the current year in the visitor's browser, so it never goes stale. */
+const subscribe = () => () => {};
+
 export function CurrentYear({ fallback }: { fallback: number }) {
-  const [year, setYear] = useState(fallback);
-  useEffect(() => setYear(new Date().getFullYear()), []);
+  const year = useSyncExternalStore(
+    subscribe,
+    () => new Date().getFullYear(),
+    () => fallback,
+  );
   return <>{year}</>;
 }

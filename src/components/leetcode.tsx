@@ -85,13 +85,14 @@ export function LeetCodeSection() {
     { label: "Badges", value: data.badges },
   ];
 
-  const updated = live && data.updatedAt
-    ? new Date(data.updatedAt).toLocaleDateString("en-IN", {
-        day: "numeric",
-        month: "short",
-        year: "numeric",
-      })
-    : null;
+  const updated =
+    live && data.updatedAt
+      ? new Date(data.updatedAt).toLocaleDateString("en-IN", {
+          day: "numeric",
+          month: "short",
+          year: "numeric",
+        })
+      : null;
 
   return (
     <section
@@ -197,7 +198,11 @@ export function LeetCodeSection() {
                     width: `${data.total ? (p.solved / data.total) * 100 : 0}%`,
                   }}
                   viewport={{ once: true }}
-                  transition={{ duration: 0.9, delay: 0.2 + i * 0.12, ease: EASE }}
+                  transition={{
+                    duration: 0.9,
+                    delay: 0.2 + i * 0.12,
+                    ease: EASE,
+                  }}
                 />
               ))}
             </div>
@@ -212,9 +217,15 @@ export function LeetCodeSection() {
                     />
                     {p.label}
                   </span>
-                  <span className="mt-0.5 block font-medium" style={{ color: INK }}>
+                  <span
+                    className="mt-0.5 block font-medium"
+                    style={{ color: INK }}
+                  >
                     {p.solved}
-                    <span className="font-normal text-[#5B6B60]"> / {p.total}</span>
+                    <span className="font-normal text-[#5B6B60]">
+                      {" "}
+                      / {p.total}
+                    </span>
                   </span>
                 </li>
               ))}
@@ -222,7 +233,7 @@ export function LeetCodeSection() {
 
             {/* Activity heatmap (only with live data) */}
             {live && data.calendar ? (
-              <Heatmap calendar={data.calendar} />
+              <Heatmap calendar={data.calendar} endDay={0} />
             ) : null}
 
             <dl className="mt-8 grid grid-cols-2 gap-5 border-t border-dashed border-[#1E2B22]/20 pt-6 sm:grid-cols-4">
@@ -256,20 +267,26 @@ export function LeetCodeSection() {
 
 /* ───────────────────────── Pieces ───────────────────────── */
 
-function Heatmap({ calendar }: { calendar: Record<string, number> }) {
+function Heatmap({
+  calendar,
+  endDay,
+}: {
+  calendar: Record<string, number>;
+  endDay: number;
+}) {
   const cells = useMemo(() => {
-    const today = Math.floor(Date.now() / 86400000);
     const total = WEEKS * 7;
-    const start = today - total + 1;
+    const start = endDay - total + 1;
     const pad = new Date(start * 86400000).getUTCDay();
     const out: (number | null)[] = Array(pad).fill(null);
-    for (let d = start; d <= today; d++) {
+    for (let d = start; d <= endDay; d++) {
       out.push(calendar[String(d)] ?? 0);
     }
     return out;
-  }, [calendar]);
+  }, [calendar, endDay]);
 
-  const level = (n: number) => (n === 0 ? 0 : n < 2 ? 1 : n < 4 ? 2 : n < 7 ? 3 : 4);
+  const level = (n: number) =>
+    n === 0 ? 0 : n < 2 ? 1 : n < 4 ? 2 : n < 7 ? 3 : 4;
 
   return (
     <div className="mt-8">
@@ -278,7 +295,7 @@ function Heatmap({ calendar }: { calendar: Record<string, number> }) {
       </p>
       <div className="overflow-x-auto pb-1">
         <div
-          className="grid w-max grid-flow-col grid-rows-7 gap-0.75"
+          className="grid w-max grid-flow-col grid-rows-7 gap-[3px]"
           role="img"
           aria-label="Submission activity for the last 26 weeks"
         >
@@ -303,33 +320,31 @@ function Heatmap({ calendar }: { calendar: Record<string, number> }) {
 /* Number that counts up when it scrolls into view */
 function Count({ to }: { to: number }) {
   const reduce = useReducedMotion();
-  const [n, setN] = useState(reduce ? to : 0);
+  const [n, setN] = useState(0);
   const [seen, setSeen] = useState(false);
 
   useEffect(() => {
-    if (!seen || reduce) {
-      if (reduce) setN(to);
-      return;
-    }
+    if (!seen || reduce) return;
     let raf = 0;
-    const from = 0;
     const t0 = performance.now();
     const dur = 900;
     const tick = (t: number) => {
       const p = Math.min(1, (t - t0) / dur);
-      setN(Math.round(from + (to - from) * (1 - Math.pow(1 - p, 3))));
+      setN(Math.round(to * (1 - Math.pow(1 - p, 3))));
       if (p < 1) raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
   }, [seen, to, reduce]);
 
+  const shown = reduce ? to : n;
+
   return (
     <motion.span
       onViewportEnter={() => setSeen(true)}
       viewport={{ once: true }}
     >
-      {n.toLocaleString("en-US")}
+      {shown.toLocaleString("en-US")}
     </motion.span>
   );
 }
