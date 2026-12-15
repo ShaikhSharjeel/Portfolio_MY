@@ -109,7 +109,6 @@ export function LeetCodeSection() {
 
       <div className="mx-auto w-full max-w-6xl">
         {/* ───────── Header ───────── */}
-
         <motion.h2
           variants={headV}
           initial="hidden"
@@ -127,7 +126,8 @@ export function LeetCodeSection() {
           </em>
         </motion.h2>
 
-        {/* <Reveal className="mt-5">
+        {/* Live / snapshot status */}
+        <Reveal className="mt-5">
           <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[#43544A]">
             <span
               className="inline-flex items-center gap-2 rounded-full border border-dashed border-[#1E2B22]/30 bg-white/40 px-3 py-1 text-xs"
@@ -151,7 +151,7 @@ export function LeetCodeSection() {
                 : `From my public profile, ${lc.asOf}.`}
             </span>
           </p>
-        </Reveal> */}
+        </Reveal>
 
         {/* ───────── Main card ───────── */}
         <Reveal className="mt-10">
@@ -232,8 +232,13 @@ export function LeetCodeSection() {
             </ul>
 
             {/* Activity heatmap (only with live data) */}
-            {live && data.calendar ? (
-              <Heatmap calendar={data.calendar} endDay={0} />
+            {live && data.calendar && data.updatedAt ? (
+              <Heatmap
+                calendar={data.calendar}
+                endDay={Math.floor(
+                  new Date(data.updatedAt).getTime() / 86400000,
+                )}
+              />
             ) : null}
 
             <dl className="mt-8 grid grid-cols-2 gap-5 border-t border-dashed border-[#1E2B22]/20 pt-6 sm:grid-cols-4">
